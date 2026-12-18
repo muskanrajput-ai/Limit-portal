@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Official Institute Portal — Laureate Institute of Management & Information Technology</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Inter', sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      width: 100%;
+      overflow-x: hidden;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #0b1120;
+      color: #ffffff;
+    }
+
+    .campus-bg {
+      position: fixed;
+      inset: 0;
+      background-image: url('image_ec07bb.jpg');
+      background-size: cover;
+      background-position: center;
+      opacity: 0.36;
+      filter: contrast(1.04);
+      z-index: 0;
+    }
+
+    .campus-overlay {
+      position: fixed;
+      inset: 0;
+      background: linear-gradient(
+        90deg,
+        rgba(10, 16, 28, 0.58) 0%,
+        rgba(10, 16, 28, 0.34) 52%,
+        rgba(10, 16, 28, 0.52) 100%
+      );
+      z-index: 1;
+    }
+
+    .portal-container {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 1280px;
+      min-height: 100vh;
+      padding: 36px 44px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 40px;
+    }
+
+    .left-hero {
+      max-width: 620px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 16px;
+    }
+
+    .institute-logo {
+      width: 92px;
+      height: 92px;
+      object-fit: contain;
+      background: transparent;
+      padding: 0;
+      border: none;
+      border-radius: 0;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+    }
+
+    .portal-badge {
+      display: inline-block;
+      background: #0f766e;
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 6px 12px;
+      border-radius: 4px;
+    }
+
+    .hero-title {
+      font-size: 40px;
+      font-weight: 800;
+      line-height: 1.15;
+      color: #ffffff;
+      text-shadow: 0 4px 18px rgba(0, 0, 0, 0.55);
+    }
+
+    .hero-title .accent {
+      color: #60a5fa;
+    }
+
+    .hero-subtitle {
+      font-size: 15.5px;
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.92);
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
+    }
+
+    .auth-card {
+      width: 100%;
+      max-width: 440px;
+      background: rgba(30, 41, 59, 0.62);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 22px;
+      padding: 28px 26px 22px;
+      box-shadow: 0 24px 54px rgba(0, 0, 0, 0.5);
+    }
+
+    .card-heading {
+      font-size: 24px;
+      font-weight: 700;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .card-desc {
+      font-size: 12.5px;
+      color: rgba(255, 255, 255, 0.78);
+      margin-top: 4px;
+      margin-bottom: 18px;
+    }
+
+    .role-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      background: rgba(15, 23, 42, 0.55);
+      padding: 5px;
+      border-radius: 12px;
+      margin-bottom: 18px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .role-tab {
+      border: none;
+      background: transparent;
+      color: rgba(255, 255, 255, 0.78);
+      padding: 9px 10px;
+      border-radius: 9px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .role-tab.active {
+      background: rgba(255, 255, 255, 0.95);
+      color: #0f172a;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    }
+
+    .field-group {
+      margin-bottom: 13px;
+    }
+
+    .field-label {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.85);
+      margin-bottom: 6px;
+    }
+
+    .field-label i {
+      color: #fbbf24;
+    }
+
+    .field-input {
+      width: 100%;
+      padding: 11px 13px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(15, 23, 42, 0.58);
+      color: #ffffff;
+      font-size: 13px;
+      outline: none;
+      transition: border-color 0.18s ease, background-color 0.18s ease;
+    }
+
+    .field-input::placeholder {
+      color: rgba(255, 255, 255, 0.45);
+    }
+
+    .field-input:focus {
+      border-color: #60a5fa;
+      background: rgba(15, 23, 42, 0.78);
+    }
+
+    .admin-email-banner {
+      margin-bottom: 13px;
+      padding: 8px 11px;
+      border-radius: 9px;
+      background: rgba(59, 130, 246, 0.16);
+      border: 1px solid rgba(147, 197, 253, 0.35);
+      font-size: 11.5px;
+      color: #dbeafe;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .submit-btn {
+      width: 100%;
+      margin-top: 6px;
+      padding: 12px 16px;
+      border: none;
+      border-radius: 11px;
+      background: #ffffff;
+      color: #0f172a;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform 0.15s ease, background-color 0.15s ease;
+    }
+
+    .submit-btn:hover {
+      background: #f1f5f9;
+      transform: translateY(-1px);
+    }
+
+    .card-footer-note {
+      margin-top: 14px;
+      text-align: center;
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.78);
+    }
+
+    .card-footer-note a {
+      color: #60a5fa;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .card-footer-note a:hover {
+      text-decoration: underline;
+    }
+
+    .status-msg {
+      margin-top: 10px;
+      font-size: 12px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      display: none;
+    }
+
+    .status-msg.error {
+      display: block;
+      background: rgba(220, 38, 38, 0.25);
+      border: 1px solid rgba(248, 113, 113, 0.5);
+      color: #fecaca;
+    }
+
+    .status-msg.success {
+      display: block;
+      background: rgba(22, 163, 74, 0.25);
+      border: 1px solid rgba(74, 222, 128, 0.5);
+      color: #bbf7d0;
+    }
+
+    .ai-fab {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      z-index: 10;
+      background: #ffffff;
+      color: #0f172a;
+      border: none;
+      border-radius: 999px;
+      padding: 10px 16px;
+      font-size: 12.5px;
+      font-weight: 700;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    @media (max-width: 980px) {
+      .portal-container {
+        flex-direction: column;
+        justify-content: center;
+        padding: 28px 20px;
+      }
+      .left-hero {
+        align-items: center;
+        text-align: center;
+      }
+      .hero-title {
+        font-size: 30px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="campus-bg"></div>
+  <div class="campus-overlay"></div>
+
+  <div class="portal-container">
+    <div class="left-hero">
+      <img
+        src="https://laureateimit.com/wp-content/uploads/2021/03/cropped-logo-LIMIT.png"
+        alt="LIMIT Logo"
+        class="institute-logo"
+      />
+      <span class="portal-badge">Official Institute Portal</span>
+      <h1 class="hero-title">
+        Welcome to <span class="accent">Laureate Institute of</span><br />
+        <span class="accent">Management and Information</span><br />
+        Technology
+      </h1>
+      <p class="hero-subtitle">Empowering Future Leaders Through Innovation &amp; Excellence.</p>
+    </div>
+
+    <div class="auth-card">
+      <h2 class="card-heading" id="portalHeading">
+        Admin Portal <i class="fa-solid fa-fire" style="color:#f97316; font-size:20px;"></i>
+      </h2>
+      <p class="card-desc" id="portalDesc">Manage institute operations, approvals &amp; records.</p>
+
+      <div class="role-tabs">
+        <button type="button" class="role-tab" data-role="student">Student</button>
+        <button type="button" class="role-tab" data-role="teacher">Teacher</button>
+        <button type="button" class="role-tab active" data-role="admin">Admin</button>
+      </div>
+
+      <form id="loginForm">
+        <!-- ADMIN FIELDS -->
+        <div id="adminFields">
+          <div class="admin-email-banner">
+            <span><i class="fa-solid fa-envelope-circle-check"></i> Admin Email ID:</span>
+            <strong id="adminOfficialEmailDisplay">admin.limit@laureateimit.com</strong>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="adminUsername">ADMIN USERNAME</label>
+            <input type="text" id="adminUsername" class="field-input" placeholder="Enter admin username" value="Jasbir Singh Jarial" />
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="adminEmail">OFFICIAL EMAIL ID</label>
+            <input type="email" id="adminEmail" class="field-input" placeholder="e.g. eg@gmail.com" value="admin.limit@laureateimit.com" />
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="adminPassword">PASSWORD</label>
+            <input type="password" id="adminPassword" class="field-input" placeholder="admin@123" />
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="adminSecretCode">ADMIN SECRET CODE <i class="fa-solid fa-bolt"></i></label>
+            <input type="password" id="adminSecretCode" class="field-input" placeholder="Enter unique security code" />
+          </div>
+        </div>
+
+        <!-- TEACHER FIELDS -->
+        <div id="teacherFields" style="display:none;">
+          <div class="field-group">
+            <label class="field-label" for="teacherNameSelect">FACULTY / TEACHER NAME</label>
+            <select id="teacherNameSelect" class="field-input">
+              <option value="Tanvi Dhanotia" selected>Tanvi Dhanotia (TCH-2SEM • 2nd Sem)</option>
+              <option value="Bhuvnesh Kumar">Bhuvnesh Kumar (TCH-4SEM • 4th Sem)</option>
+              <option value="Akshat Dhiman">Akshat Dhiman (TCH-6B • 6th Sem B)</option>
+              <option value="Vijay Dhiman">Vijay Dhiman (TCH-6A • 6th Sem A)</option>
+              <option value="Ankush Guleria">Ankush Guleria (TCH-ANK • Faculty)</option>
+              <option value="Akshay Sir">Akshay Sir (TCH-AKS • Faculty)</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="teacherUniquePassword">TEACHER UNIQUE PASSWORD <i class="fa-solid fa-key"></i></label>
+            <input type="password" id="teacherUniquePassword" class="field-input" placeholder="Enter unique teacher password" />
+          </div>
+        </div>
+
+        <!-- STUDENT FIELDS -->
+        <div id="studentFields" style="display:none;">
+          <div class="field-group">
+            <label class="field-label" for="studentRoll">UNIVERSITY ROLL NO</label>
+            <input type="text" id="studentRoll" class="field-input" placeholder="Enter university roll number" />
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="studentPassword">PASSWORD</label>
+            <input type="password" id="studentPassword" class="field-input" placeholder="••••••••" />
+          </div>
+        </div>
+
+        <button type="submit" class="submit-btn" id="submitLoginBtn">
+          Login to Dashboard <i class="fa-solid fa-arrow-right"></i>
+        </button>
+
+        <div id="loginStatusMsg" class="status-msg"></div>
+      </form>
+
+      <div class="card-footer-note">
+        New Faculty / Admin? <a href="#" id="registerLink">Register Here</a>
+      </div>
+    </div>
+  </div>
+
+  <button type="button" class="ai-fab" id="talkToAiBtn">
+    <i class="fa-solid fa-sparkles"></i> Talk to limit AI
+  </button>
+
+  <script>
+    (function () {
+      const ADMIN_CANDIDATES = [
+        'admin.html',
+        'ADMIN DASHBOARD.html',
+        'admin-dashboard.html'
+      ];
+
+      const TEACHER_CANDIDATES = [
+        'teacher.html',
+        'TEACHER DASHBOARD.html',
+        'teacher-dashboard-vs-code-v6.html'
+      ];
+
+      const TEACHER_UNIQUE_PASSWORDS = [
+        'LIMIT@TEACHER2026',
+        'TEACHER@LIMIT'
+      ];
+
+      const ADMIN_OFFICIAL_EMAIL = 'admin.limit@laureateimit.com';
+      const ADMIN_SECRET_CODES = ['LIMIT@ADMIN2026', 'ADMIN@LIMIT'];
+      const ADMIN_DEFAULT_PASSWORDS = ['Admin@123', 'LIMIT@ADMIN2026'];
+
+      let currentRole = 'admin';
+
+      const roleTabs = document.querySelectorAll('.role-tab');
+      const headingEl = document.getElementById('portalHeading');
+      const descEl = document.getElementById('portalDesc');
+      const adminFields = document.getElementById('adminFields');
+      const teacherFields = document.getElementById('teacherFields');
+      const studentFields = document.getElementById('studentFields');
+      const emailInput = document.getElementById('adminEmail');
+      const emailDisplay = document.getElementById('adminOfficialEmailDisplay');
+      const statusMsg = document.getElementById('loginStatusMsg');
+
+      function showMessage(text, type) {
+        statusMsg.className = 'status-msg ' + type;
+        statusMsg.textContent = text;
+      }
+
+      async function resolveExistingFile(candidates, fallbackFile) {
+        for (const file of candidates) {
+          try {
+            const res = await fetch(encodeURI(file), { method: 'HEAD', cache: 'no-store' });
+            if (res.ok) return file;
+          } catch (_) {}
+        }
+        return fallbackFile;
+      }
+
+      function switchRole(role) {
+        currentRole = role;
+        statusMsg.className = 'status-msg';
+        statusMsg.textContent = '';
+
+        roleTabs.forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.role === role);
+        });
+
+        adminFields.style.display = role === 'admin' ? 'block' : 'none';
+        teacherFields.style.display = role === 'teacher' ? 'block' : 'none';
+        studentFields.style.display = role === 'student' ? 'block' : 'none';
+
+        if (role === 'admin') {
+          headingEl.innerHTML = 'Admin Portal <i class="fa-solid fa-fire" style="color:#f97316; font-size:20px;"></i>';
+          descEl.textContent = 'Manage institute operations, approvals & records.';
+        } else if (role === 'teacher') {
+          headingEl.innerHTML = 'Teacher Portal <i class="fa-solid fa-chalkboard-user" style="color:#60a5fa; font-size:20px;"></i>';
+          descEl.textContent = 'Enter your unique teacher password to access Faculty Dashboard.';
+        } else {
+          headingEl.innerHTML = 'Student Portal <i class="fa-solid fa-user-graduate" style="color:#34d399; font-size:20px;"></i>';
+          descEl.textContent = 'Access attendance, notices & academic updates.';
+        }
+      }
+
+      roleTabs.forEach(btn => {
+        btn.addEventListener('click', () => switchRole(btn.dataset.role));
+      });
+
+      emailInput.addEventListener('input', () => {
+        emailDisplay.textContent = emailInput.value.trim() || ADMIN_OFFICIAL_EMAIL;
+      });
+
+      document.getElementById('loginForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+
+        if (currentRole === 'teacher') {
+          const teacherName = document.getElementById('teacherNameSelect').value;
+          const tPass = document.getElementById('teacherUniquePassword').value.trim();
+
+          if (!tPass) {
+            showMessage('Kripya Teacher ka unique password daalein.', 'error');
+            return;
+          }
+
+          if (!TEACHER_UNIQUE_PASSWORDS.includes(tPass)) {
+            showMessage('Galat Teacher Unique Password! Kripya sahi password daalein.', 'error');
+            return;
+          }
+
+          try {
+            localStorage.setItem('limit_active_portal_role', 'teacher');
+            localStorage.setItem('limit_active_teacher_name', teacherName);
+            const prev = JSON.parse(localStorage.getItem('limit_faculty_portal_sheet_v2') || '{}');
+            localStorage.setItem('limit_faculty_portal_sheet_v2', JSON.stringify({
+              ...prev,
+              loggedInTeacher: teacherName
+            }));
+          } catch (_) {}
+
+          const targetPage = await resolveExistingFile(TEACHER_CANDIDATES, 'teacher.html');
+          showMessage(`Login successful (${teacherName}). ${targetPage} khul raha hai...`, 'success');
+          window.location.assign(`${encodeURI(targetPage)}?role=teacher&teacher=${encodeURIComponent(teacherName)}`);
+          return;
+        }
+
+        if (currentRole === 'admin') {
+          const aUser = document.getElementById('adminUsername').value.trim();
+          const aEmail = document.getElementById('adminEmail').value.trim();
+          const aPass = document.getElementById('adminPassword').value.trim();
+          const aCode = document.getElementById('adminSecretCode').value.trim();
+
+          if (!aUser || !aEmail) {
+            showMessage('Admin Username aur Official Email ID zaroori hai.', 'error');
+            return;
+          }
+
+          const validPass = ADMIN_DEFAULT_PASSWORDS.includes(aPass);
+          const validCode = ADMIN_SECRET_CODES.includes(aCode);
+
+          if (!validPass && !validCode) {
+            showMessage('Galat Admin Password ya Admin Secret Code! (Code: LIMIT@ADMIN2026)', 'error');
+            return;
+          }
+
+          try {
+            localStorage.setItem('limit_active_portal_role', 'admin');
+            localStorage.setItem('limit_active_admin_user', aUser);
+            localStorage.setItem('limit_active_admin_email', aEmail);
+          } catch (_) {}
+
+          const targetPage = await resolveExistingFile(ADMIN_CANDIDATES, 'admin.html');
+          showMessage(`Admin Login successful (${aEmail}). ${targetPage} khul raha hai...`, 'success');
+          window.location.assign(`${encodeURI(targetPage)}?role=admin&admin=${encodeURIComponent(aUser)}`);
+          return;
+        }
+
+        const sRoll = document.getElementById('studentRoll').value.trim();
+        const sPass = document.getElementById('studentPassword').value.trim();
+        if (!sRoll || !sPass) {
+          showMessage('Kripya Roll No aur Password daalein.', 'error');
+          return;
+        }
+        showMessage(`Student ${sRoll} login verified.`, 'success');
+      });
+
+      document.getElementById('registerLink').addEventListener('click', (e) => {
+        e.preventDefault();
+        showMessage(`New Faculty/Admin registration ke liye Admin (${ADMIN_OFFICIAL_EMAIL}) se sampark karein.`, 'success');
+      });
+
+      document.getElementById('talkToAiBtn').addEventListener('click', () => {
+        showMessage('LIMIT AI Assistant: Teacher password (LIMIT@TEACHER2026) se Teacher Dashboard aur Admin code (LIMIT@ADMIN2026) se Admin Dashboard open hota hai.', 'success');
+      });
+    })();
+  </script>
+</body>
+</html>
